@@ -1,0 +1,59 @@
+=== Board Info ===
+Product name: Magma
+Board name: Magolor
+BIOS vendor: coreboot
+BIOS version: MrChromebox-2603.1
+
+=== CPU Info ===
+Model name: Intel(R) Celeron(R) N4500 @ 1.10GHz
+
+=== Audio Hardware (lspci) ===
+00:1f.3 Multimedia audio controller [0401]: Intel Corporation Jasper Lake HD Audio [8086:4dc8] (rev 01)
+
+=== OS Info ===
+NAME="Linux Mint"
+VERSION="22.3 (Zena)"
+ID=linuxmint
+ID_LIKE="ubuntu debian"
+PRETTY_NAME="Linux Mint 22.3"
+VERSION_ID="22.3"
+VERSION_CODENAME=zena
+UBUNTU_CODENAME=noble
+
+uname -a:
+Linux (ur usr name) 7.0.0-28-generic #28~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Jul 1 15:50:57 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+
+=== Kernel Version ===
+7.0.0-28-generic
+
+=== ALSA Card Info (/proc/asound/cards) ===
+ 0 [sofrt5682      ]: sof-rt5682 - sof-rt5682
+                      Google-Magma-rev13-Magolor
+
+=== Codecs detected (dmesg) ===
+rt5682 i2c-10EC5682:00: Using default DAI clk names: rt5682-dai-wclk, rt5682-dai-bclk
+(rt1015p speaker amp also detected via lsmod: snd_soc_rt1015p)
+
+=== Kernel driver in use ===
+snd_soc_sof_rt5682 (SOF, via snd_intel_dspcfg with dsp_driver policy)
+NOT snd_soc_avs (AVS driver attempted first but firmware file
+intel/avs/jsl/dsp_basefw.bin was missing from linux-firmware package
+20240318.git3b128b60-0ubuntu2.27; AVS was blacklisted to force SOF)
+
+=== Relevant ALSA mixer controls ===
+numid=6,  name='Headphone Jack'         (jack detection, correctly reports on/off)
+numid=10, name='Headphone Jack Switch'
+Simple mixer controls also present: 'Left Spk', 'Right Spk', 'Headset Mic'
+
+=== UCM profile locations (relevant) ===
+/usr/share/alsa/ucm2/conf.d/sof-rt5682/sof-rt5682.conf
+/usr/share/alsa/ucm2/conf.d/sof-rt5682/rt5682-init.conf
+/usr/share/alsa/ucm2/conf.d/sof-rt5682/rt5682-headset.conf
+
+Only "Headphones" and "Headset" SectionDevice blocks are defined in
+rt5682-headset.conf. No "Speaker" SectionDevice exists in the shipped
+UCM profile for this codec combination, which is the root cause of the
+jack-gating issue described in README.md.
+
+=== PipeWire / WirePlumber version ===
+PipeWire 1.0.5
